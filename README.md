@@ -1,17 +1,14 @@
-# ✅ Yes-as-a-Service (Python)
+# 🎭 Quip-as-a-Service (Python)
 
 <p align="center">
-  <img src="assets/imgs/screenshot.png" width="800" alt="Yes-as-a-Service Banner" width="70%"/>
+  <img src="assets/imgs/screenshot.png" width="800" alt="Quip-as-a-Service Banner" width="70%"/>
 </p>
 
 
-Ever needed a graceful way to say "yes"?  
-This tiny API returns random, generic, creative, and sometimes hilarious affirmations, perfectly suited for any scenario: personal, professional, student life, dev life, or just because.
+Ever needed a funny message for a loading screen or a placeholder?  
+This tiny API returns random, creative, and hilarious quips.
 
-Built for humans, affirmations, and humor.
-
-**Inspired by the original [no-as-a-service](https://github.com/hotheadhacker/no-as-a-service) project.**
-**This is a wrapper of [no-as-a-service-py](https://github.com/LavX/no-as-a-service-py).**
+Built for humans, humor, and loading screens.
 
 ---
 
@@ -19,7 +16,7 @@ Built for humans, affirmations, and humor.
 
 **Base URL**
 ```
-http://localhost:3000/yes
+http://localhost:3000/quip
 ```
 
 **Method:** `GET`  
@@ -27,17 +24,17 @@ http://localhost:3000/yes
 
 ### 🔄 Example Request
 ```http
-GET /yes
+GET /quip
 ```
 
 ### ✅ Example Response
 ```json
 {
-  "reason": "Absolutely! I'd love to help with that."
+  "quip": "Downloading more RAM"
 }
 ```
 
-Use it in apps, bots, landing pages, Slack integrations, acceptance letters, or wherever you need a polite (or witty) yes.
+Use it in apps, bots, landing pages, loading screens, or wherever you need a quick laugh.
 
 ---
 
@@ -47,8 +44,8 @@ Want to run it yourself? It's lightweight and simple.
 
 ### 1. Clone this repository
 ```bash
-git clone https://github.com/LavX/no-as-a-service-py.git
-cd no-as-a-service-py
+git clone https://github.com/LavX/quip-as-a-service-py.git
+cd quip-as-a-service-py
 ```
 
 ### 2. Install dependencies
@@ -63,7 +60,7 @@ python main.py
 
 The API will be live at:
 ```
-http://localhost:3000/yes
+http://localhost:3000/quip
 ```
 
 You can also change the port using an environment variable:
@@ -80,15 +77,15 @@ PORT=5000 python main.py
 The Docker image is automatically built and pushed to GitHub Container Registry on every push to main branch.
 
 ```bash
-docker pull ghcr.io/lavx/yes-as-a-service-py:latest
-docker run -p 3000:3000 -e PORT=3000 ghcr.io/lavx/yes-as-a-service-py:latest
+docker pull ghcr.io/lavx/quip-as-a-service-py:latest
+docker run -p 3000:3000 -e PORT=3000 ghcr.io/lavx/quip-as-a-service-py:latest
 ```
 
 ### Building Locally
 
 ```bash
-docker build -t yes-as-a-service-py .
-docker run -p 3000:3000 -e PORT=3000 yes-as-a-service-py
+docker build -t quip-as-a-service-py .
+docker run -p 3000:3000 -e PORT=3000 quip-as-a-service-py
 ```
 
 ### Docker Compose
@@ -98,8 +95,8 @@ Create a `docker-compose.yml`:
 ```yaml
 version: '3.8'
 services:
-  yaas:
-    image: ghcr.io/lavx/yes-as-a-service-py:latest
+  qaas:
+    image: ghcr.io/lavx/quip-as-a-service-py:latest
     ports:
       - "3000:3000"
     environment:
@@ -118,9 +115,9 @@ docker-compose up -d
 ## 📁 Project Structure
 
 ```
-yes-as-service-py/
+quip-as-service-py/
 ├── main.py                      # FastAPI application
-├── reasons.json                 # 1000+ universal affirmations
+├── quips.json                   # Funny & humorous quips
 ├── requirements.txt             # Python dependencies
 ├── Dockerfile                   # Docker image definition
 ├── .devcontainer.json           # VS Code / Github devcontainer setup
@@ -158,7 +155,7 @@ If you open this repo in Github Codespaces, it will automatically use `.devconta
 
 ## 👤 Inspiration
 
-Inspired by the original Node.js version created by [hotheadhacker](https://github.com/hotheadhacker)
+Inspired by the funny messages in Radarr, Sonarr, and Readarr.
 
 ---
 
@@ -182,4 +179,4 @@ This project is maintained by **LavX**. Explore more of my projects and services
 ---
 ## 📄 License
 
-MIT, do whatever, just don't say no when you should say yes.
+MIT, do whatever, just don't forget to tip your waitress.

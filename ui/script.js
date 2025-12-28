@@ -1,5 +1,5 @@
 // API Configuration - use relative URL for same-origin requests
-const API_BASE_URL = '/yes';
+const API_BASE_URL = '/quip';
 
 // DOM Elements
 const themeToggle = document.getElementById('themeToggle');
@@ -131,7 +131,7 @@ copyCodeBtns.forEach(btn => {
 });
 
 // API Call
-async function fetchReason() {
+async function fetchQuip() {
     const btnContent = triggerBtn.querySelector('.btn-content');
     const originalHTML = btnContent.innerHTML;
     
@@ -150,11 +150,11 @@ async function fetchReason() {
         const data = await response.json();
         
         // Display result
-        displayResult(data.reason);
+        displayResult(data.quip);
         showNotification('Success!', 'success');
         
     } catch (error) {
-        console.error('Error fetching reason:', error);
+        console.error('Error fetching quip:', error);
         showNotification(`Error: ${error.message}`, 'error');
     } finally {
         // Reset button state
@@ -163,9 +163,9 @@ async function fetchReason() {
     }
 }
 
-function displayResult(reason) {
+function displayResult(quip) {
     resultPlaceholder.style.display = 'none';
-    resultText.textContent = reason;
+    resultText.textContent = quip;
     resultText.classList.add('show');
     copyBtn.style.display = 'flex';
     
@@ -183,13 +183,13 @@ function displayResult(reason) {
 
 // Event Listeners
 themeToggle.addEventListener('click', toggleTheme);
-triggerBtn.addEventListener('click', fetchReason);
+triggerBtn.addEventListener('click', fetchQuip);
 copyBtn.addEventListener('click', copyToClipboard);
 
 // Keyboard accessibility
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && document.activeElement === triggerBtn) {
-        fetchReason();
+        fetchQuip();
     }
 });
 
